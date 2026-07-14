@@ -1,0 +1,416 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+<title>Our Secret Adventure - Our Future</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffe088",
+                    "on-primary-container": "#755c5f",
+                    "on-primary": "#ffffff",
+                    "secondary": "#a43942",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f2f0ed",
+                    "surface-container-highest": "#e4e2de",
+                    "outline-variant": "#d2c3c4",
+                    "primary-fixed": "#fcdbde",
+                    "on-surface-variant": "#4f4445",
+                    "primary-fixed-dim": "#debfc2",
+                    "secondary-fixed-dim": "#ffb3b4",
+                    "surface-dim": "#dbdad6",
+                    "secondary-fixed": "#ffdad9",
+                    "on-background": "#1b1c1a",
+                    "on-primary-fixed": "#281719",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#ffdc76",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efeeea",
+                    "secondary-container": "#ff7e85",
+                    "on-tertiary-container": "#785f00",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-surface": "#1b1c1a",
+                    "on-primary-fixed-variant": "#584144",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "tertiary": "#735c00",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#85212c",
+                    "surface-bright": "#fbf9f5",
+                    "primary-container": "#f8d7da",
+                    "on-secondary-fixed": "#40000a",
+                    "surface-tint": "#71585b",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary-container": "#751522",
+                    "surface-container-high": "#eae8e4",
+                    "inverse-surface": "#30312e",
+                    "inverse-primary": "#debfc2",
+                    "surface": "#fbf9f5",
+                    "outline": "#817475",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f5f3ef",
+                    "background": "#fbf9f5",
+                    "primary": "#71585b",
+                    "surface-variant": "#e4e2de"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "16px",
+                    "stack-md": "32px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "container-max": "1120px",
+                    "unit": "8px",
+                    "stack-lg": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .rose-shadow {
+            box-shadow: 0 10px 30px -5px rgba(164, 57, 66, 0.08);
+        }
+        .gold-border {
+            border: 1px solid rgba(186, 150, 0, 0.2);
+        }
+        .wheel-container {
+            perspective: 1000px;
+        }
+        .spinning {
+            animation: spin 3s cubic-bezier(0.15, 0, 0.15, 1) forwards;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(1440deg); }
+        }
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        body {
+            background-color: #fbf9f5;
+            color: #1b1c1a;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md overflow-x-hidden pb-32" data-mode="connect">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-gutter bg-surface/80 backdrop-blur-md shadow-sm shadow-secondary/10 h-16 md:h-20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="favorite">favorite</span>
+<h1 class="font-display-lg text-display-lg-mobile text-secondary md:text-display-lg">Our Future</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="home.html">Home</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="digitalintimacy.html">Story</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="reasonswhy.html">Reasons</a>
+<a class="font-label-caps text-on-surface-variant hover:text-secondary transition-colors" href="coupons.html">Coupons</a>
+<a class="font-label-caps text-secondary font-bold" href="future.html">Future</a>
+</div>
+<button class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="pt-24 md:pt-32 px-margin-mobile md:px-0 max-w-container-max mx-auto space-y-stack-lg">
+<!-- Hero Section -->
+<section class="text-center space-y-4 transition-all duration-700 opacity-100 translate-y-0">
+<p class="font-label-caps text-tertiary tracking-widest uppercase">The horizon beckons</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Every Tomorrow with You</h2>
+<div class="w-24 h-px bg-tertiary-fixed-dim mx-auto mt-6"></div>
+</section>
+<!-- Bento Grid: Future Adventures & Countdown -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 transition-all duration-700 opacity-100 translate-y-0">
+<!-- Next Big Adventure Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 rose-shadow gold-border relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none translate-x-10 -translate-y-10"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRfUqx6ZUYS5oPo2aw9v2FHkdmiVmsUvxLUX_l97BNxIpyZAOQHRLo8Kf26nnPHLPcjMSjkS-zN8n3ajl3Crc7q5hwcEimQ1JS8btRAL176y1NoLeay3R_1YFNsmuXg57LDr0ks-N-32qSxvBj8CFWunyHXiDNSpjxfmth6v3VBze--CRC1Y648HI63Od1e-7CayO7ca4fmZrfPbTou5b1R4k83-tIDXlVFWUqcXJ1FWsXQZnSDUKVD2mYsO4yABpb9Qncxz3W07E" class="w-full h-full object-cover rounded-bl-xl" alt="Miombo Woodlands Safari"></div>
+<div class="relative z-10 space-y-6">
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-bold uppercase tracking-wider">Coming Soon</span>
+<span class="text-on-surface-variant font-label-caps">Autumn 2024</span>
+</div>
+<div class="">
+<h3 class="font-display-lg text-display-lg-mobile text-primary mb-2">Miombo Woodlands Safari</h3>
+<p class="text-on-surface-variant max-w-md">Seven days of golden sunsets, ancient Brachystegia trees, and private safari drives through the wild heart of Zimbabwe. A dream adventure for just the two of us.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col">
+<span class="text-2xl font-bold text-secondary">42</span>
+<span class="text-[10px] uppercase font-bold text-outline">Days</span>
+</div>
+<div class="w-px h-10 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-2xl font-bold text-secondary">12</span>
+<span class="text-[10px] uppercase font-bold text-outline">Hours</span>
+</div>
+<div class="w-px h-10 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-2xl font-bold text-secondary">08</span>
+<span class="text-[10px] uppercase font-bold text-outline">Mins</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Mini Goals Card -->
+<div class="md:col-span-4 bg-primary-container rounded-xl p-6 flex flex-col justify-between text-on-primary-container rose-shadow border border-primary/10">
+<div class="space-y-4">
+<span class="material-symbols-outlined text-4xl" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="font-headline-md text-2xl leading-tight">Next Milestone:<br>1000th Coffee Date</h4>
+</div>
+<div class="mt-8">
+<div class="w-full bg-on-primary-container/20 h-1.5 rounded-full overflow-hidden">
+<div class="bg-secondary w-3/4 h-full rounded-full"></div>
+</div>
+<p class="text-xs mt-2 font-semibold">75% Achieved — Almost there!</p>
+</div>
+</div>
+</section>
+<!-- Surprise Date Planner -->
+<section class="bg-surface-container-low rounded-3xl p-8 md:p-16 rose-shadow border border-white/50 text-center space-y-stack-md transition-all duration-700 opacity-100 translate-y-0">
+<div class="max-w-2xl mx-auto space-y-4">
+<h3 class="font-headline-md text-headline-md text-primary">Surprise Date Planner</h3>
+<p class="text-on-surface-variant">Can't decide what to do this weekend? Let fate choose our next adventure. Spin the wheel for a curated surprise experience.</p>
+</div>
+<div class="relative py-12">
+<!-- Decorative Gold Sparkles -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
+<div class="w-[400px] h-[400px] bg-tertiary/5 rounded-full blur-3xl"></div>
+</div>
+<!-- The Wheel UI (Simplified for interactivity) -->
+<div class="relative w-64 h-64 md:w-80 md:h-80 mx-auto">
+<div class="w-full h-full rounded-full border-8 border-white shadow-xl relative transition-all duration-[3000ms] ease-in-out overflow-hidden bg-white" id="dateWheel">
+<!-- Wheel Segments (Simulated) -->
+<div class="absolute inset-0 rotate-0 bg-secondary-fixed/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<div class="absolute inset-0 rotate-[60deg] bg-tertiary-fixed/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<div class="absolute inset-0 rotate-[120deg] bg-primary-container/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<div class="absolute inset-0 rotate-[180deg] bg-secondary-fixed/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<div class="absolute inset-0 rotate-[240deg] bg-tertiary-fixed/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<div class="absolute inset-0 rotate-[300deg] bg-primary-container/30 flex items-center justify-center" style="clip-path: polygon(50% 50%, 100% 0, 100% 100%);"></div>
+<!-- Center Pin -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-md z-20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Indicator -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 z-30 text-secondary">
+<span class="material-symbols-outlined text-4xl" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+</div>
+<div class="mt-8">
+<button class="bg-secondary text-on-primary px-10 py-4 rounded-full font-bold shadow-lg hover:bg-on-secondary-fixed-variant transition-all hover:-translate-y-1 active:scale-95" id="spinBtn" onclick="spinWheel()">
+                        Spin for Adventure
+                    </button>
+<p class="mt-6 font-display-lg text-2xl text-secondary opacity-0 transition-opacity duration-500 italic" id="resultText">"Gazing at the Stars..."</p>
+</div>
+</div>
+</section>
+<!-- Future Bucket List -->
+<section class="space-y-stack-md transition-all duration-700 opacity-100 translate-y-0">
+<div class="flex items-end justify-between border-b border-outline-variant pb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Future Bucket List</h3>
+<p class="text-on-surface-variant">The dreams we're building together, one checkmark at a time.</p>
+</div>
+<button class="flex items-center gap-2 text-secondary font-bold hover:underline">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                    Add Goal
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Remaining bucket items (Zimbabwe-focused) -->
+<!-- Zimbabwe Idea: Matobo Hills Sunset Picnic -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-tertiary-container" data-icon="terrain">terrain</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Sunset Picnic at Matobo Hills</h4>
+    <p class="text-sm text-on-surface-variant">Plan a day trip to Matobo (Matopo) next year — picnic among the balancing rocks and watch the sunset together.</p>
+</div>
+<!-- Zimbabwe Idea: Mbare Market Morning -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-secondary-fixed" data-icon="store">store</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Morning at Mbare Market</h4>
+    <p class="text-sm text-on-surface-variant">Explore stalls, pick handmade crafts and fresh ingredients, then cook a market-inspired meal together.</p>
+</div>
+<!-- Zimbabwe Idea: Plant a Mango Tree Together -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary-fixed" data-icon="nature">nature</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Plant a Mango Tree Together</h4>
+    <p class="text-sm text-on-surface-variant">Plant a fruit tree in our garden or a community plot — small, meaningful, and evergreen.</p>
+</div>
+<!-- Zimbabwe Idea: Matobo Hills Sunset Picnic -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-tertiary-container" data-icon="terrain">terrain</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Sunset Picnic at Matobo Hills</h4>
+    <p class="text-sm text-on-surface-variant">Plan a day trip to Matobo (Matopo) next year — picnic among the balancing rocks and watch the sunset together.</p>
+</div>
+<!-- Zimbabwe Idea: Mbare Market Morning -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-secondary-fixed rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-secondary-fixed" data-icon="store">store</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-secondary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Morning at Mbare Market</h4>
+    <p class="text-sm text-on-surface-variant">Explore stalls, pick handmade crafts and fresh ingredients, then cook a market-inspired meal together.</p>
+</div>
+<!-- Zimbabwe Idea: Plant a Mango Tree Together -->
+<div class="bg-surface p-6 rounded-xl gold-border hover:shadow-lg transition-shadow group">
+    <div class="flex justify-between items-start mb-4">
+        <div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary-fixed" data-icon="nature">nature</span>
+        </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary transition-colors" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+    </div>
+    <h4 class="font-bold text-lg text-on-surface mb-2">Plant a Mango Tree Together</h4>
+    <p class="text-sm text-on-surface-variant">Plant a fruit tree in our garden or a community plot — small, meaningful, and evergreen.</p>
+</div>
+</div>
+</section>
+<!-- Aesthetic Visual Break -->
+<div class="relative h-64 md:h-96 rounded-3xl overflow-hidden rose-shadow">
+<div class="absolute inset-0 bg-secondary/20 mix-blend-multiply z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 text-center px-6">
+<h4 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white drop-shadow-lg">"The best is yet to come."</h4>
+</div>
+<img class="w-full h-full object-cover" data-alt="A cinematic, dreamy wide shot of a couple walking hand-in-hand toward a golden sunset on a secluded cliffside overlooking the ocean. The lighting is ethereal and warm, with Lens flare and soft rose-tinted clouds. High-end editorial photography style, minimalist, romantic, using a palette of deep bordeaux and warm cream." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALi2JD5piHyoUS-2mkiinbLEfO65p4QC0d9yQ3HeJKITXQX4RI7Wn8_ZUpv9SSkIoEdFi-nEoae4EE7Oj-_Rm3pdyVk6b3Xe4_YNv6x7dWG14x4ZzdWwUbzpmRjHuiAyj1hxZ0aP4XcrXJD98nQ-3Ek9P6SzPiZz6FDypJTHlA6yooSlKOKS7ki_pw5rZR0h8iOJjbmf4m5l6MqbPBeRIktvAhmdw68Ti2m977diOLeW4Cf-4GQ5egIIBNC6s9fuoPK2vl1AXFYKo">
+</div>
+</main>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/90 backdrop-blur-lg shadow-[0_-4px_20px_rgba(164,57,66,0.1)] rounded-t-xl md:hidden">
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all rounded-full px-2 py-1" href="home.html">
+        <span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+        <span class="font-label-caps text-label-caps">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all rounded-full px-2 py-1" href="digitalintimacy.html">
+        <span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+        <span class="font-label-caps text-label-caps">Story</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all rounded-full px-2 py-1" href="reasonswhy.html">
+        <span class="material-symbols-outlined" data-icon="favorite_border">favorite_border</span>
+        <span class="font-label-caps text-label-caps">Reasons</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all rounded-full px-2 py-1" href="coupons.html">
+        <span class="material-symbols-outlined" data-icon="card_giftcard">card_giftcard</span>
+        <span class="font-label-caps text-label-caps">Coupons</span>
+    </a>
+    <a class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed-variant rounded-full px-4 py-1.5 Active: scale-110 transition-all duration-300 ease-out" href="future.html">
+        <span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+        <span class="font-label-caps text-label-caps font-bold">Future</span>
+    </a>
+</nav>
+<script>
+        function spinWheel() {
+            const wheel = document.getElementById('dateWheel');
+            const btn = document.getElementById('spinBtn');
+            const text = document.getElementById('resultText');
+            
+            const outcomes = [
+                "Moonlight Picnic",
+                "Cooking Class for Two",
+                "Secret Rooftop Drinks",
+                "Sunrise Hike Adventure",
+                "Vintage Movie Marathon",
+                "Spontaneous Road Trip"
+            ];
+
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            text.classList.remove('opacity-100');
+            text.classList.add('opacity-0');
+
+            // Random rotation between 1000 and 3000 degrees
+            const randomRotation = Math.floor(Math.random() * 2000) + 1500;
+            wheel.style.transform = `rotate(${randomRotation}deg)`;
+
+            setTimeout(() => {
+                const randomOutcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+                text.innerText = `"${randomOutcome}"`;
+                text.classList.remove('opacity-0');
+                text.classList.add('opacity-100');
+                btn.disabled = false;
+                btn.style.opacity = '1';
+            }, 3000);
+        }
+
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Secret Adventure - Love Coupons</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .coupon-cutout-left {
+            mask-image: radial-gradient(circle at 0% 50%, transparent 12px, black 13px);
+        }
+        .coupon-cutout-right {
+            mask-image: radial-gradient(circle at 100% 50%, transparent 12px, black 13px);
+        }
+        .glass-card {
+            background: rgba(251, 249, 245, 0.7);
+            backdrop-filter: blur(12px);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffe088",
+                    "on-primary-container": "#755c5f",
+                    "on-primary": "#ffffff",
+                    "secondary": "#a43942",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f2f0ed",
+                    "surface-container-highest": "#e4e2de",
+                    "outline-variant": "#d2c3c4",
+                    "primary-fixed": "#fcdbde",
+                    "on-surface-variant": "#4f4445",
+                    "primary-fixed-dim": "#debfc2",
+                    "secondary-fixed-dim": "#ffb3b4",
+                    "surface-dim": "#dbdad6",
+                    "secondary-fixed": "#ffdad9",
+                    "on-background": "#1b1c1a",
+                    "on-primary-fixed": "#281719",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#ffdc76",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#efeeea",
+                    "secondary-container": "#ff7e85",
+                    "on-tertiary-container": "#785f00",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "on-surface": "#1b1c1a",
+                    "on-primary-fixed-variant": "#584144",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "tertiary": "#735c00",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#85212c",
+                    "surface-bright": "#fbf9f5",
+                    "primary-container": "#f8d7da",
+                    "on-secondary-fixed": "#40000a",
+                    "surface-tint": "#71585b",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-secondary-container": "#751522",
+                    "surface-container-high": "#eae8e4",
+                    "inverse-surface": "#30312e",
+                    "inverse-primary": "#debfc2",
+                    "surface": "#fbf9f5",
+                    "outline": "#817475",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f5f3ef",
+                    "background": "#fbf9f5",
+                    "primary": "#71585b",
+                    "surface-variant": "#e4e2de"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "16px",
+                    "stack-md": "32px",
+                    "gutter": "24px",
+                    "margin-mobile": "20px",
+                    "container-max": "1120px",
+                    "unit": "8px",
+                    "stack-lg": "64px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex items-center justify-between px-gutter bg-surface/80 backdrop-blur-md shadow-sm shadow-secondary/10 h-16">
+<div class="flex items-center gap-2">
+<a href="home.html" class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg text-secondary">Our Secret Adventure</h1></a>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary-container/50 transition-all">
+<a href="digitalintimacy.html"><span class="material-symbols-outlined text-primary">account_circle</span></a>
+</button>
+</header>
+<main class="pt-24 px-gutter max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="text-center mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Love Coupons &amp; Challenges</h2>
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                A digital collection of tiny promises and grand adventures. Redeem your tokens of affection or embark on a new challenge together.
+            </p>
+</section>
+<!-- Coupons Section -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-stack-sm">
+<h3 class="font-headline-md text-headline-md text-primary">Your Redeemable Tickets</h3>
+<span class="font-label-caps text-label-caps text-secondary bg-secondary-fixed px-3 py-1 rounded-full">8 Tickets Remaining</span>
+</div>
+<!-- Bento Grid of Coupons -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Coupon 1: Romantic Dinner -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(164,57,66,0.08)] border border-outline-variant/30 hover:scale-[1.02] transition-all duration-300">
+<div class="h-32 bg-cover bg-center opacity-80" data-alt="A cozy, high-end romantic dinner setting for two with flickering candles, delicate wine glasses, and a bouquet of red roses on a white linen tablecloth. The atmosphere is warm and intimate, with soft bokeh lights in the background representing a luxurious urban evening. Style is elegant and editorial." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC7UDMqX2XTdtxhL5pwwkGtgaXrc6mVu1wkwgnqX0e_3eUnhQF2Z-ZNOih5DEr3e2vBZNc9YQ-D5djrvYS1ezXaxt-I4N6eEbNa_jBke32LbwJRuPCoJROkX8hklp2_AR6vna_7nLHlEHe66301Xbi7LmwVpjbJxAfaizIFrh8cAc5x4hU7JRi2zyWq-PWu74K2ktWmzyTOrnLIo58c2AnVzJmiQDhnfkmuQgiBLKTVywmwZPbPZVmA4A-e5n5QDzcBT1GoCA3Zlfg')"></div>
+<div class="p-6 relative">
+<!-- Perforation visual -->
+<div class="absolute -top-3 left-0 right-0 flex justify-around px-4">
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">VALUED AT: A PRECIOUS NIGHT</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<h4 class="font-headline-md text-2xl text-on-surface mb-2">One Romantic Dinner</h4>
+<p class="text-on-surface-variant text-sm mb-6">Valid at any place of your choice, no questions asked. Includes dessert!</p>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-full font-bold hover:bg-on-secondary-fixed-variant transition-colors flex items-center justify-center gap-2" onclick="redeemCoupon(this)">
+<span>Redeem Now</span>
+<span class="material-symbols-outlined text-sm">confirmation_number</span>
+</button>
+</div>
+</div>
+<!-- Coupon 2: Movie Night -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(164,57,66,0.08)] border border-outline-variant/30 hover:scale-[1.02] transition-all duration-300">
+<div class="h-32 bg-cover bg-center opacity-80" data-alt="A minimalist home cinema setup with a large soft blanket, artisanal popcorn in a ceramic bowl, and a glowing projector screen showing a classic romantic film. The lighting is low and moody with warm gold accents. The design is modern, tactile, and highly cozy, suggesting a private and intimate night in." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBl7tJtB10NOjbjw8xXPRDc4AkrcO33UVTLcLOZnhZPZ8PyTpmi88_lQbH0ebULDgpdGofBKb3XiWSuCsWlefexO_DSPBlgBcYdNM55RBGK4eaDK2Wqaqya1vJ12RfgK5BfRbnynZ3uuWHDBskVWn28wMs2EsOoIRibNzTSvc3dASJZGOTirg9bcRbyzJrt9Ua45g-RU6SlF7ZRsHqR_bDI9spsTMPJdZ5l6As9igkVq_h75y8lm40wdeXEQiDxpshqHK6MJqZgaLw')"></div>
+<div class="p-6 relative">
+<div class="absolute -top-3 left-0 right-0 flex justify-around px-4">
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">CATEGORY: ENTERTAINMENT</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">movie</span>
+</div>
+<h4 class="font-headline-md text-2xl text-on-surface mb-2">Movie Night Choice</h4>
+<p class="text-on-surface-variant text-sm mb-6">The holder of this ticket picks the movie, the snacks, and the seating arrangements.</p>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-full font-bold hover:bg-on-secondary-fixed-variant transition-colors flex items-center justify-center gap-2" onclick="redeemCoupon(this)">
+<span>Redeem Now</span>
+<span class="material-symbols-outlined text-sm">confirmation_number</span>
+</button>
+</div>
+</div>
+<!-- Coupon 3: Warm Hug -->
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-low shadow-[0_4px_20px_rgba(164,57,66,0.08)] border border-outline-variant/30 hover:scale-[1.02] transition-all duration-300">
+<div class="h-32 bg-cover bg-center opacity-80" data-alt="An abstract, soft-focus artistic representation of a warm embrace. Delicate pastel colors of blush and cream blend together with golden light rays. The mood is ethereal, peaceful, and deeply emotional, emphasizing the feeling of safety and love. High-end editorial aesthetic with heavy whitespace around the focus point." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD-alfBe1DmUPgTHMWVLk9xNLbUu712GjEWCVfD1BD6azgEE52h8gR1T8kdF4h3YehRRv0W0m5mlhESeUWd8mlYqCPxXVtq2J0J1VJpvciP5AdmC7iTt6Xy2ys1D_EFdo02A_xwEX2woFmSUuW9E5bP-OzaRJ5UHl3BUp3YofKpNyWUn465mYEQT3DSvx2mwCssi7p62pZhHqmabQoU-sfMFlvD0tv1Bme0Z6mycBlTEOakIwon_tCBv-7hpEkldwlf60-QjQROO9A')"></div>
+<div class="p-6 relative">
+<div class="absolute -top-3 left-0 right-0 flex justify-around px-4">
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+<div class="w-2 h-6 bg-background rounded-full"></div>
+</div>
+<div class="flex justify-between items-start mb-2">
+<span class="font-label-caps text-label-caps text-tertiary">UNLIMITED USES: COMFORT</span>
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<h4 class="font-headline-md text-2xl text-on-surface mb-2">A Big Warm Hug</h4>
+<p class="text-on-surface-variant text-sm mb-6">Guaranteed 30 seconds of pure warmth and silence. Can be used anywhere, anytime.</p>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-full font-bold hover:bg-on-secondary-fixed-variant transition-colors flex items-center justify-center gap-2" onclick="redeemCoupon(this)">
+<span>Redeem Now</span>
+<span class="material-symbols-outlined text-sm">confirmation_number</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Relationship Challenges -->
+<section class="mb-stack-lg">
+<div class="flex items-center gap-3 mb-stack-sm">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">extension</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary leading-none">Relationship Challenges</h3>
+<p class="text-on-surface-variant text-sm mt-1">Grow together through playful adventures.</p>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Challenge Card 1 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-2xl bg-surface-bright border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="w-20 h-20 shrink-0 rounded-full bg-secondary-fixed flex items-center justify-center border-4 border-white shadow-inner">
+<span class="material-symbols-outlined text-secondary text-3xl">photo_camera</span>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h5 class="font-bold text-lg text-on-surface">The 1st Memory Capture</h5>
+<p class="text-on-surface-variant">Take a photo of each other every hour for an entire day. No posing allowed!</p>
+</div>
+<div class="shrink-0">
+<button class="px-6 py-2 border-2 border-secondary text-secondary rounded-full font-bold hover:bg-secondary hover:text-white transition-all">Accept Challenge</button>
+</div>
+</div>
+<!-- Challenge Card 2 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-2xl bg-surface-bright border border-outline-variant shadow-sm hover:shadow-md transition-shadow">
+<div class="w-20 h-20 shrink-0 rounded-full bg-tertiary-fixed flex items-center justify-center border-4 border-white shadow-inner">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant text-3xl">menu_book</span>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h5 class="font-bold text-lg text-on-surface">New Flavor Exploration</h5>
+<p class="text-on-surface-variant">Cook a dish from a country neither of us has ever visited or eaten from.</p>
+</div>
+<div class="shrink-0">
+<button class="px-6 py-2 border-2 border-secondary text-secondary rounded-full font-bold hover:bg-secondary hover:text-white transition-all">Accept Challenge</button>
+</div>
+</div>
+<!-- Challenge Card 3 -->
+<div class="flex flex-col md:flex-row items-center gap-6 p-6 rounded-2xl bg-surface-bright border border-outline-variant shadow-sm hover:shadow-md transition-shadow opacity-60">
+<div class="w-20 h-20 shrink-0 rounded-full bg-surface-container-highest flex items-center justify-center border-4 border-white shadow-inner">
+<span class="material-symbols-outlined text-outline text-3xl">lock</span>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h5 class="font-bold text-lg text-on-surface">Stargazing Picnic</h5>
+<p class="text-on-surface-variant">Unlock this challenge by redeeming 3 'Dinner' coupons first.</p>
+</div>
+<div class="shrink-0">
+<button class="px-6 py-2 border-2 border-outline text-outline rounded-full font-bold cursor-not-allowed" disabled="">Locked</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Surprise Trigger (Envelope) -->
+<div class="flex justify-center py-stack-md">
+<div class="relative cursor-pointer animate-float" id="envelope-container" onclick="revealSurprise()">
+<div class="w-32 h-24 bg-primary-fixed rounded-lg shadow-lg flex items-center justify-center border-b-4 border-primary-fixed-dim">
+<span class="material-symbols-outlined text-primary text-4xl" id="envelope-icon">mail</span>
+</div>
+<div class="absolute -top-16 left-1/2 -translate-x-1/2 bg-tertiary-container text-on-tertiary-container px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap opacity-0 transition-opacity duration-500 scale-0 origin-bottom" id="surprise-bubble">
+                    Special Message for You! ✨
+                </div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/90 backdrop-blur-lg shadow-[0_-4px_20px_rgba(164,57,66,0.1)] rounded-t-xl">
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all px-4 py-1.5 rounded-full" href="home.html">
+        <span class="material-symbols-outlined">auto_stories</span>
+        <span class="font-label-caps text-label-caps">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all px-4 py-1.5 rounded-full" href="digitalintimacy.html">
+        <span class="material-symbols-outlined">auto_awesome</span>
+        <span class="font-label-caps text-label-caps">Story</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all px-4 py-1.5 rounded-full" href="reasonswhy.html">
+        <span class="material-symbols-outlined">favorite_border</span>
+        <span class="font-label-caps text-label-caps">Reasons</span>
+    </a>
+    <!-- Active Tab: Coupons -->
+    <a class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed-variant rounded-full px-4 py-1.5 transition-all scale-110" href="coupons.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">card_giftcard</span>
+        <span class="font-label-caps text-label-caps">Coupons</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary-fixed-dim hover:bg-primary-container/50 transition-all px-4 py-1.5 rounded-full" href="future.html">
+        <span class="material-symbols-outlined">calendar_today</span>
+        <span class="font-label-caps text-label-caps">Future</span>
+    </a>
+</nav>
+<!-- Toast Notification for Redemption -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-full shadow-xl translate-y-20 transition-transform duration-500 z-[60] flex items-center gap-3" id="redemption-toast">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<span class="font-bold">Ticket Redeemed! Check your notifications.</span>
+</div>
+<!-- Surprise Overlay (Hidden) -->
+<div class="fixed inset-0 bg-black/60 backdrop-blur-md z-[100] hidden items-center justify-center p- gutter" id="surprise-overlay">
+<div class="bg-surface-bright p-8 rounded-3xl max-w-sm w-full text-center shadow-2xl relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-secondary via-tertiary to-secondary"></div>
+<button class="absolute top-4 right-4 text-on-surface-variant" onclick="closeSurprise()">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="mb-6 inline-flex p-4 rounded-full bg-secondary-fixed text-secondary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline-md text-2xl text-primary mb-4">A Secret Note</h3>
+<p class="font-body-lg text-on-surface mb-6 italic">"Every moment spent with you is a gift I'll never stop unwrapping. Thank you for being my favorite adventure."</p>
+<button class="w-full py-3 bg-secondary text-on-secondary rounded-full font-bold shadow-lg shadow-secondary/20" onclick="closeSurprise()">Close with a Smile</button>
+</div>
+</div>
+<script>
+        function redeemCoupon(btn) {
+            // Visual feedback
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span><span>Processing...</span>';
+            
+            setTimeout(() => {
+                btn.classList.remove('bg-secondary');
+                btn.classList.add('bg-on-surface-variant', 'opacity-50');
+                btn.innerHTML = '<span>Redeemed</span><span class="material-symbols-outlined text-sm">check</span>';
+                
+                // Show Toast
+                const toast = document.getElementById('redemption-toast');
+                toast.classList.remove('translate-y-20');
+                toast.classList.add('translate-y-0');
+                
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-0');
+                    toast.classList.add('translate-y-20');
+                }, 3000);
+            }, 1000);
+        }
+
+        function revealSurprise() {
+            const bubble = document.getElementById('surprise-bubble');
+            const icon = document.getElementById('envelope-icon');
+            const container = document.getElementById('envelope-container');
+            
+            bubble.classList.remove('opacity-0', 'scale-0');
+            bubble.classList.add('opacity-100', 'scale-100');
+            icon.innerText = 'drafts';
+            
+            setTimeout(() => {
+                document.getElementById('surprise-overlay').classList.remove('hidden');
+                document.getElementById('surprise-overlay').classList.add('flex');
+            }, 800);
+        }
+
+        function closeSurprise() {
+            document.getElementById('surprise-overlay').classList.remove('flex');
+            document.getElementById('surprise-overlay').classList.add('hidden');
+        }
+    </script>
+</body></html>
